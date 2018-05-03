@@ -147,3 +147,19 @@ my_section:
 # and is basically same as "some_value" above.
 out = 3.14
 ```
+
+Keys belonging to a section start with `section_name.`. That is, a key with name `a` that is inside a section with name `my_section` is actually `my_section.a`, and **not** just `a`. Same goes for subsections: a section with name `my_subsection` which is inside a `my_section` section is actually `my_section.my_subsection`, and **not** just `my_subsection`.
+
+
+Therefore, a key with name `c` that belongs to section `b` which is inside section `a` has a full name of `a.b.c`. Such config looks like:
+```
+# a belongs to nothing. It's first in our prefix
+a:
+    # b belongs to a. So it's absolute path is a.b
+    b:
+        # c belongs to b. So it's absolute path is {absolute path of b}.c,
+        # with {absolute path of b} being a.b, it is a.b.c
+        c = Hello world!
+```
+
+If we try to obtain a value located at key `a.b.c`, we will get our `Hello world!` string.
