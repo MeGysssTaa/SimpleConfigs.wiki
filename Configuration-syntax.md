@@ -56,7 +56,7 @@ my_long = 1000000000000
 my_float = 3.1416
 my_double = 3.14159265358979323
 
-# Bytes are in JAVA format. That is, the range is [-128; 127] (both inclusive).
+# Bytes are SIGNED. That is, the range is [-128; 127] (both inclusive).
 my_byte = -24
 ```
 
